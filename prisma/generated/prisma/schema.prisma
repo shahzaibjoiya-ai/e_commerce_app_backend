@@ -1,0 +1,130 @@
+// // This is your Prisma schema file,
+// // learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// // Get a free hosted Postgres database in seconds: `npx create-db`
+
+// generator client {
+//   provider = "prisma-client-js"
+//   output   = "./generated/prisma"
+// }
+
+// datasource db {
+//   provider = "postgresql"
+//   // url      = env("DATABASE_URL")
+// }
+
+// // Enums for roles and user status
+// enum UserRole {
+//   USER
+//   ADMIN
+//   SELLER
+// }
+
+// enum VerificationStatus {
+//   PENDING
+//   VERIFIED
+//   EXPIRED
+// }
+
+// // User Model
+// model User {
+//   id              String    @id @default(cuid())
+//   email           String    @unique
+//   firstName       String?
+//   lastName        String?
+//   password        String
+//   role            UserRole  @default(USER)
+//   isEmailVerified Boolean   @default(false)
+//   profilePicture  String?
+//   phoneNumber     String?
+//   createdAt       DateTime  @default(now())
+//   updatedAt       DateTime  @updatedAt
+//   deletedAt       DateTime?
+
+//   // Relations
+//   emailVerificationTokens EmailVerificationToken[]
+//   passwordResetTokens     PasswordResetToken[]
+//   refreshTokens           RefreshToken[]
+//   userProfile             UserProfile?
+//   orders                  Order[]
+
+//   @@index([email])
+//   @@index([createdAt])
+// }
+
+// // User Profile Model (for extended user information)
+// model UserProfile {
+//   id     String @id @default(cuid())
+//   userId String @unique
+//   user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+//   address    String?
+//   city       String?
+//   state      String?
+//   postalCode String?
+//   country    String?
+
+//   createdAt DateTime @default(now())
+//   updatedAt DateTime @updatedAt
+
+//   @@index([userId])
+// }
+
+// // Email Verification Token Model
+// model EmailVerificationToken {
+//   id        String             @id @default(cuid())
+//   userId    String
+//   user      User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+//   token     String             @unique
+//   expiresAt DateTime
+//   status    VerificationStatus @default(PENDING)
+//   createdAt DateTime           @default(now())
+
+//   @@index([userId])
+//   @@index([token])
+// }
+
+// // Password Reset Token Model
+// model PasswordResetToken {
+//   id        String    @id @default(cuid())
+//   userId    String
+//   user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+//   token     String    @unique
+//   expiresAt DateTime
+//   used      Boolean   @default(false)
+//   usedAt    DateTime?
+//   createdAt DateTime  @default(now())
+
+//   @@index([userId])
+//   @@index([token])
+// }
+
+// // Refresh Token Model
+// model RefreshToken {
+//   id        String    @id @default(cuid())
+//   userId    String
+//   user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+//   token     String    @unique
+//   expiresAt DateTime
+//   revokedAt DateTime?
+//   createdAt DateTime  @default(now())
+
+//   @@index([userId])
+//   @@index([token])
+// }
+
+// // Order Model (for e-commerce functionality)
+// model Order {
+//   id     String @id @default(cuid())
+//   userId String
+//   user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+//   status     String @default("PENDING") // PENDING, CONFIRMED, SHIPPED, DELIVERED, CANCELLED
+//   totalPrice Float
+
+//   createdAt DateTime @default(now())
+//   updatedAt DateTime @updatedAt
+
+//   @@index([userId])
+//   @@index([createdAt])
+// }
